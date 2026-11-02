@@ -18,7 +18,11 @@ type Props = {
 const photos: Record<string, { src: string; alt: string; position?: string }> = {
   Formations: { src: "/domaines/code.jpg", alt: "Étudiants travaillant ensemble sur du code" },
   "Fiches Métiers": { src: "/domaines/woc3.jpg", alt: "Développeuse devant son ordinateur portable" },
-  Bourses: { src: "/domaines/diplome.jpg", alt: "Étudiante en tenue de remise de diplôme" },
+  Bourses: {
+    src: "/soutenance.jpg",
+    alt: "Diplômée de la HEST présentant son mémoire de soutenance",
+    position: "50% 25%",
+  },
   Inscription: {
     src: "/campus-groupe.jpeg",
     alt: "Étudiants de la HEST en tenue officielle",

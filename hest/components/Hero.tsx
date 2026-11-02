@@ -159,11 +159,16 @@ export default function Hero({
           </dl>
         </div>
 
-        <ul className="wrap grid gap-3 py-6 sm:hidden">
+        <ul className="wrap grid gap-3 py-8 sm:hidden">
           {facts.map((f) => (
-            <li key={f.label} className="flex items-baseline gap-3">
-              <span className="font-display text-3xl font-extrabold text-plum">{f.value}</span>
-              <span className="font-semibold text-plum-deep">{f.label}</span>
+            <li
+              key={f.label}
+              className="grid grid-cols-[5rem_1fr] items-center gap-4 rounded-2xl bg-white p-4 shadow-[0_10px_30px_-20px_rgba(29,10,46,0.5)]"
+            >
+              <span className="whitespace-nowrap font-display text-4xl font-extrabold leading-none tracking-tight text-plum">
+                {f.value}
+              </span>
+              <span className="font-semibold leading-snug text-plum-deep">{f.label}</span>
             </li>
           ))}
         </ul>

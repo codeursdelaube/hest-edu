@@ -77,8 +77,8 @@ export default function Home() {
 
             <Parallax className="min-h-[22rem] rounded-3xl lg:col-span-5" amount={6}>
               <Image
-                src="/domaines/diplome.jpg"
-                alt="Étudiante de la HEST en tenue de remise de diplôme"
+                src="/soutenance.jpg"
+                alt="Diplômée de la HEST présentant son mémoire de soutenance"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"

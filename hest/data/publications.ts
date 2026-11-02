@@ -44,7 +44,7 @@ export const initialPublications: Publication[] = [
     author: "Relations Internationales",
     date: "28 Septembre 2026",
     readTime: "4 min",
-    image: "/domaines/diplome.jpg",
+    image: "/soutenance.jpg",
     tags: ["International", "France", "Mobilité", "FIGS"],
   },
   {
