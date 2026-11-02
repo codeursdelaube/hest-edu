@@ -105,7 +105,7 @@ export default function Hero({
           trigger="load"
           delay={0.25}
           text={title}
-          highlight={["réussite", "métier"]}
+          highlight={["réussite", "priorité"]}
           className="display-xl hero-anim mt-7 max-w-[17ch] text-plum-deep"
         />
 

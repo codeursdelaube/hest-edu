@@ -14,7 +14,7 @@ import Parallax from "@/components/motion/Parallax";
 import Reveal from "@/components/motion/Reveal";
 import SplitHeading from "@/components/motion/SplitHeading";
 import { initialPublications } from "@/data/publications";
-import { about, academicYear, site, stats } from "@/data/site";
+import { about, academicYear, stats } from "@/data/site";
 import { valeurs } from "@/data/valeurs";
 import { focusMetiers } from "@/data/visuels";
 
@@ -39,7 +39,7 @@ export default function Home() {
     <>
       <Hero
         kicker="École d'enseignement supérieur · Lomé, Togo"
-        title={site.tagline}
+        title="Nous faisons de votre réussite notre priorité"
         subtitle="Des diplômes reconnus en BTS, Licence et Master, des partenariats pour poursuivre vos études en France et des bourses pour la rentrée 2026-2027."
         imageSrc="/herohero.png"
         imageAlt="Cinq étudiants de la HEST en tenue officielle, cravate violette au logo de l'école"
