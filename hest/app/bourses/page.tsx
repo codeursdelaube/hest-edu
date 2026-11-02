@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  Award,
-  Building2,
-  CheckCircle2,
-  Download,
-  Globe2,
-  GraduationCap,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+import { Download, MapPin } from "lucide-react";
+import CTAButton from "@/components/CTAButton";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/home/SectionHead";
+import Reveal from "@/components/motion/Reveal";
 import { bourses } from "@/data/bourses";
 
 export const metadata: Metadata = {
@@ -25,264 +18,191 @@ export default function BoursesPage() {
       <PageHero
         title={bourses.title}
         breadcrumb="Accueil / Bourses"
+        subtitle="Découvrez nos formules de bourses d'études pour la rentrée 2026-2027 et les passerelles de mobilité vers la France."
+        kicker="Opportunités d'excellence"
       />
 
-      {/* SECTION 1: BOURSES HEST RENTRÉE 2026-2027 */}
-      <section className="section bg-gradient-to-b from-base-100 via-base-200/40 to-base-100">
+      {/* Bourses HEST */}
+      <section className="section">
         <div className="wrap">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">
-              <Sparkles className="size-3.5" />
-              Offre Spéciale Rentrée 2026-2027
-            </span>
-            <h2 className="mt-4 font-serif text-3xl text-secondary md:text-4xl">
-              {bourses.localScholarshipsTitle}
-            </h2>
-            <p className="mt-3 text-base text-neutral/80 md:text-lg">
-              {bourses.localScholarshipsIntro}
-            </p>
-          </div>
+          <SectionHead
+            eyebrow="Rentrée 2026-2027"
+            title={bourses.localScholarshipsTitle}
+            intro={bourses.localScholarshipsIntro}
+          />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <Reveal
+            as="ul"
+            stagger={0.1}
+            className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-16 lg:grid-cols-4"
+          >
             {bourses.localScholarships.map((item) => (
-              <div
+              <li
                 key={item.badge}
-                className={`relative flex flex-col justify-between rounded-2xl border p-6 transition-all hover:-translate-y-1 hover:shadow-lg ${
+                className={`flex flex-col rounded-lg border p-7 ${
                   item.highlight
-                    ? "border-primary bg-primary text-white shadow-md shadow-primary/20"
-                    : "border-base-300 bg-base-100 shadow-sm"
+                    ? "on-dark border-plum bg-plum text-white"
+                    : "card-line"
                 }`}
               >
-                <div>
-                  <span
-                    className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${
-                      item.highlight
-                        ? "bg-accent text-secondary"
-                        : "bg-primary/10 text-primary"
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                  <h3
-                    className={`mt-4 font-serif text-xl ${
-                      item.highlight ? "text-white" : "text-secondary"
-                    }`}
-                  >
-                    {item.title}
-                  </h3>
-                  <p
-                    className={`mt-2 text-xs font-semibold uppercase tracking-wider ${
-                      item.highlight ? "text-accent" : "text-primary"
-                    }`}
-                  >
-                    {item.target}
-                  </p>
-                  <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      item.highlight ? "text-white/85" : "text-neutral/75"
-                    }`}
-                  >
-                    {item.desc}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-current/15">
-                  <span className="flex items-center gap-1.5 text-xs font-medium">
-                    <CheckCircle2 className="size-4 shrink-0" />
-                    Offre non-cumulable
-                  </span>
-                </div>
-              </div>
+                <span
+                  className={`text-xs font-bold uppercase tracking-[0.14em] ${
+                    item.highlight ? "text-lilac" : "text-orchid"
+                  }`}
+                >
+                  {item.badge}
+                </span>
+                <h3 className="mt-4 font-serif text-2xl leading-snug">{item.title}</h3>
+                <p
+                  className={`mt-3 text-sm font-bold ${
+                    item.highlight ? "text-white" : "text-plum"
+                  }`}
+                >
+                  {item.target}
+                </p>
+                <p
+                  className={`mt-3 text-[0.95rem] ${
+                    item.highlight ? "text-white/85" : "text-ink-soft"
+                  }`}
+                >
+                  {item.desc}
+                </p>
+                <p
+                  className={`mt-auto border-t pt-4 text-sm font-semibold ${
+                    item.highlight ? "mt-6 border-white/25" : "mt-6 border-line"
+                  }`}
+                >
+                  Offre non cumulable
+                </p>
+              </li>
             ))}
-          </div>
+          </Reveal>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/inscription"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-md hover:bg-primary/90 transition-all"
-            >
-              Postuler à une bourse
-            </Link>
+          <Reveal className="mt-10 flex flex-wrap gap-3">
+            <CTAButton href="/inscription">Postuler à une bourse</CTAButton>
             <a
               href="/Admission et inscription 2026-2027.pdf"
               download
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-base-300 bg-base-100 px-6 py-3 text-sm font-semibold text-secondary hover:bg-base-200 transition-all"
+              className="btn-hest btn-outline"
             >
-              <Download className="size-4 text-primary" />
+              <Download className="size-4" aria-hidden />
               Conditions d&apos;attribution (PDF)
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* SECTION 2: PARTENARIAT FIGS EDUCATION (FRANCE) */}
-      <section className="section border-t border-base-300 bg-base-100">
+      {/* Partenariat FIGS */}
+      <section className="surface-mist section">
         <div className="wrap">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-                <Globe2 className="size-3.5" />
-                {bourses.kicker}
-              </span>
-              <h2 className="mt-3 font-serif text-3xl text-secondary md:text-4xl">
-                {bourses.subtitle}
-              </h2>
-              <p className="mt-2 text-lg font-medium text-primary">
-                {bourses.partner.objective}
-              </p>
-              <p className="mt-4 leading-relaxed text-neutral/80">
-                {bourses.partner.description}
-              </p>
+              <Reveal direction="fade">
+                <p className="eyebrow mb-5">{bourses.kicker}</p>
+              </Reveal>
+              <h2 className="display-lg">{bourses.subtitle}</h2>
+              <p className="mt-5 font-serif text-xl text-plum">{bourses.partner.objective}</p>
+              <p className="mt-4 text-lg text-ink-soft">{bourses.partner.description}</p>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <Reveal as="ul" stagger={0.1} className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2">
                 {bourses.partner.axes.map((axe) => (
-                  <div
-                    key={axe.title}
-                    className="rounded-xl border border-base-300 bg-base-200/40 p-4 transition-all hover:bg-base-200/80"
-                  >
-                    <h3 className="flex items-center gap-2 font-serif text-lg font-semibold text-secondary">
-                      <GraduationCap className="size-4 shrink-0 text-primary" />
-                      {axe.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-neutral/75">
-                      {axe.text}
-                    </p>
-                  </div>
+                  <li key={axe.title} className="border-t border-plum/30 pt-4">
+                    <h3 className="font-serif text-xl">{axe.title}</h3>
+                    <p className="mt-2 text-[0.95rem] text-ink-soft">{axe.text}</p>
+                  </li>
                 ))}
-              </div>
+              </Reveal>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-primary/20 bg-gradient-to-br from-[#180927] to-[#301248] p-8 text-white shadow-xl">
-                <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-accent">
-                      Partenaire Officiel
-                    </p>
-                    <h3 className="font-serif text-2xl font-bold">
-                      {bourses.partner.name}
-                    </h3>
-                  </div>
-                  <Award className="size-8 text-accent" />
-                </div>
-                <p className="mt-4 text-xs text-white/80">
-                  {bourses.partner.tagline}. Poursuivez vos études dans les plus grandes métropoles universitaires françaises avec validation de vos crédits HEST.
-                </p>
-
-                <div className="mt-6">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-                    Grandes Écoles partenaires du réseau :
-                  </p>
-                  <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                    {bourses.partner.partnerSchools.map((sch) => (
-                      <div
-                        key={sch.name}
-                        className="rounded-lg bg-white/10 p-3 backdrop-blur-sm"
-                      >
-                        <p className="text-sm font-bold text-white">{sch.name}</p>
-                        <p className="text-[11px] text-white/70">{sch.domain}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 13 CAMPUS EN FRANCE */}
-          <div className="mt-16 rounded-3xl border border-base-300 bg-base-200/50 p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Implantation Territoriale
-                </span>
-                <h3 className="font-serif text-2xl text-secondary">
-                  13 Campus universitaires en France
-                </h3>
-                <p className="mt-1 text-sm text-neutral/70">
-                  Une présence nationale dans les plus grands pôles économiques et d&apos;innovation français.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 self-start md:self-auto rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold text-primary">
-                <Building2 className="size-3.5" />
-                13 Métropoles
-              </span>
-            </div>
-
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
-              {bourses.campuses.map((item) => (
-                <div
-                  key={item.city}
-                  className="group flex flex-col items-center justify-center rounded-xl border border-base-300 bg-base-100 p-3 text-center shadow-xs transition-all hover:border-primary/40 hover:shadow-sm"
-                >
-                  <MapPin className="size-4 text-primary transition-transform group-hover:scale-110" />
-                  <p className="mt-1.5 text-sm font-bold text-secondary">{item.city}</p>
-                  <p className="text-[10px] text-neutral/60">{item.region}</p>
-                </div>
-              ))}
-            </div>
+            <Reveal className="on-dark self-start rounded-lg bg-plum-deep p-8 text-white sm:p-10 lg:col-span-6">
+              <p className="eyebrow">Partenaire officiel</p>
+              <h3 className="mt-3 font-serif text-4xl">{bourses.partner.name}</h3>
+              <p className="mt-4 text-white/80">
+                {bourses.partner.tagline}. Poursuivez vos études dans les plus grandes
+                métropoles universitaires françaises avec validation de vos crédits HEST.
+              </p>
+              <h4 className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-lilac">
+                Écoles partenaires du réseau
+              </h4>
+              <ul className="mt-4 divide-y divide-white/15 border-y border-white/15">
+                {bourses.partner.partnerSchools.map((sch) => (
+                  <li
+                    key={sch.name}
+                    className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                  >
+                    <span className="font-semibold">{sch.name}</span>
+                    <span className="text-sm text-white/70 sm:text-right">{sch.domain}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: PROCÉDURE D'ADMISSION EN 4 ÉTAPES */}
-      <section className="section bg-base-200/60">
+      {/* Campus */}
+      <section className="section">
         <div className="wrap">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-primary">
-              Marche à Suivre
-            </span>
-            <h2 className="mt-2 font-serif text-3xl text-secondary md:text-4xl">
-              Procédure d&apos;admission & Accompagnement
-            </h2>
-            <p className="mt-3 text-sm text-neutral/75 md:text-base">
-              L&apos;équipe académique de la HEST vous accompagne à chaque étape de votre mobilité internationale.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {bourses.procedureSteps.map((step) => (
-              <div
-                key={step.step}
-                className="relative flex flex-col rounded-2xl border border-base-300 bg-base-100 p-6 shadow-sm"
-              >
-                <span className="font-serif text-3xl font-extrabold text-primary/30">
-                  {step.step}
-                </span>
-                <h3 className="mt-2 font-serif text-lg font-bold text-secondary">
-                  {step.title}
-                </h3>
-                <p className="mt-3 text-xs leading-relaxed text-neutral/75">
-                  {step.description}
-                </p>
-              </div>
+          <SectionHead
+            eyebrow="Implantation"
+            title="13 campus universitaires en France"
+            intro="Une présence dans les grands pôles économiques et d'innovation français."
+          />
+          <Reveal
+            as="ul"
+            stagger={0.05}
+            className="mt-12 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-4"
+          >
+            {bourses.campuses.map((item) => (
+              <li key={item.city} className="bg-white p-5">
+                <MapPin className="size-5 text-plum" aria-hidden />
+                <p className="mt-3 font-serif text-xl text-plum-deep">{item.city}</p>
+                <p className="text-sm text-ink-soft">{item.region}</p>
+              </li>
             ))}
-          </div>
+          </Reveal>
+        </div>
+      </section>
 
-          <div className="mt-12 flex flex-col items-center justify-center rounded-3xl border border-primary/20 bg-primary p-8 text-center text-white shadow-lg md:flex-row md:justify-between md:text-left">
+      {/* Procédure */}
+      <section className="surface-mist section">
+        <div className="wrap">
+          <SectionHead
+            eyebrow="Marche à suivre"
+            title="Procédure d'admission et accompagnement"
+            intro="L'équipe académique de la HEST vous accompagne à chaque étape de votre mobilité internationale."
+          />
+          <Reveal
+            as="ol"
+            stagger={0.12}
+            className="mt-12 grid gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-4"
+          >
+            {bourses.procedureSteps.map((step) => (
+              <li key={step.step} className="border-t-2 border-plum pt-5">
+                <span className="font-serif text-5xl leading-none text-orchid">{step.step}</span>
+                <h3 className="mt-4 font-serif text-xl">{step.title}</h3>
+                <p className="mt-3 text-[0.95rem] text-ink-soft">{step.description}</p>
+              </li>
+            ))}
+          </Reveal>
+
+          <Reveal className="on-dark mt-16 flex flex-col gap-6 rounded-lg bg-plum p-8 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
             <div>
-              <h3 className="font-serif text-2xl font-bold">
-                Prêt à bâtir votre parcours international ?
-              </h3>
-              <p className="mt-1 max-w-xl text-sm text-white/80">
-                Contactez notre cellule d&apos;orientation ou inscrivez-vous pour bénéficier des bourses disponibles pour la rentrée 2026-2027.
+              <h3 className="display-md">Prêt à bâtir votre parcours international ?</h3>
+              <p className="mt-2 max-w-xl text-white/85">
+                Contactez notre cellule d&apos;orientation ou inscrivez-vous pour bénéficier des
+                bourses disponibles pour la rentrée 2026-2027.
               </p>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3 md:mt-0">
-              <Link
-                href="/inscription"
-                className="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-secondary shadow-md hover:brightness-105 transition-all"
-              >
+            <div className="flex flex-wrap gap-3">
+              <CTAButton href="/inscription" variant="accent">
                 S&apos;inscrire en ligne
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-all"
-              >
+              </CTAButton>
+              <CTAButton href="/contact" variant="ghost">
                 Prendre rendez-vous
-              </Link>
+              </CTAButton>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

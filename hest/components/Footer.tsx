@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { contact, nav, site } from "@/data/site";
+import CTAButton from "./CTAButton";
 
 function SocialGlyph({
   kind,
@@ -29,97 +30,118 @@ function SocialGlyph({
 }
 
 export default function Footer() {
+  const socials = contact.socials.filter((s) => s.href);
+
   return (
-    <footer className="bg-secondary text-secondary-content">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Image
-            src={site.logo}
-            alt=""
-            width={160}
-            height={54}
-            className="mb-4 h-12 w-auto rounded-sm bg-white p-1"
-          />
-          <p className="font-serif text-lg">{site.name}</p>
-          <p className="mt-1 text-sm opacity-80">{site.legalName}</p>
+    <footer className="aurora on-dark relative overflow-hidden text-white">
+      <div className="wrap relative pt-20 lg:pt-28">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="display-lg max-w-3xl">
+            Votre réussite commence <span className="text-gradient">ici</span>.
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            <CTAButton href="/inscription" variant="accent">
+              Candidater en ligne
+            </CTAButton>
+            <CTAButton href="/contact" variant="ghost">
+              Parler à un conseiller
+            </CTAButton>
+          </div>
         </div>
 
-        <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent">
-            Navigation
-          </p>
-          <ul className="space-y-2 text-sm">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="hover:text-accent">
-                  {item.label}
-                </Link>
+        <div className="mt-16 grid gap-12 border-t border-white/15 pt-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.4fr_1fr]">
+          <div>
+            <Image
+              src={site.logo}
+              alt="HEST"
+              width={160}
+              height={54}
+              className="mb-5 h-12 w-auto rounded-xl bg-white p-1.5"
+            />
+            <p className="max-w-xs text-white/75">{site.legalName}</p>
+            <p className="mt-3 max-w-xs font-display text-lg font-semibold text-lilac">
+              Discipline · Travail · Rigueur
+            </p>
+          </div>
+
+          <nav aria-label="Pied de page">
+            <p className="mb-4 text-sm font-bold text-lilac">Navigation</p>
+            <ul className="space-y-2.5">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-white/85 hover:text-lilac">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="mb-4 text-sm font-bold text-lilac">Nous trouver</p>
+            <ul className="space-y-4 text-white/85">
+              <li className="flex gap-3">
+                <MapPin className="mt-1 size-4 shrink-0 text-lilac" aria-hidden />
+                <span>
+                  {contact.addressLine}
+                  <br />
+                  {contact.postal}
+                </span>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent">
-            Contact
-          </p>
-          <ul className="space-y-3 text-sm opacity-90">
-            <li className="flex gap-2">
-              <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
-              <span>
-                {contact.addressLine}
-                <br />
-                {contact.postal}
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <Phone className="mt-0.5 size-4 shrink-0" aria-hidden />
-              <span>
-                WhatsApp {contact.phones[0].display} /{" "}
-                {contact.phones[1].display.replace("+228 ", "")}
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <Mail className="mt-0.5 size-4 shrink-0" aria-hidden />
-              <a href={`mailto:${contact.emails.general}`} className="hover:text-accent">
-                {contact.emails.general}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent">
-            Réseaux
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {contact.socials.map((social) => {
-              const href = social.href || "/contact";
-              return (
-                <a
-                  key={social.label}
-                  href={href}
-                  className="grid size-10 place-items-center rounded-sm border border-white/15 hover:border-accent hover:text-accent"
-                  aria-label={
-                    social.href
-                      ? social.label
-                      : `${social.label} — lien à confirmer, voir Contact`
-                  }
-                  {...(social.href
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  <SocialGlyph kind={social.kind} className="size-4" />
+              <li className="flex gap-3">
+                <Phone className="mt-1 size-4 shrink-0 text-lilac" aria-hidden />
+                <span>
+                  {contact.phones.map((p, i) => (
+                    <span key={p.tel}>
+                      {i > 0 ? " · " : ""}
+                      <a href={`tel:${p.tel}`} className="hover:text-lilac">
+                        {p.display}
+                      </a>
+                    </span>
+                  ))}
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="mt-1 size-4 shrink-0 text-lilac" aria-hidden />
+                <a href={`mailto:${contact.emails.general}`} className="hover:text-lilac">
+                  {contact.emails.general}
                 </a>
-              );
-            })}
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-4 text-sm font-bold text-lilac">Suivez-nous</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {socials.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="grid size-12 place-items-center rounded-full border border-white/25 transition-colors hover:border-white hover:bg-white hover:text-plum-deep"
+                    aria-label={`${social.label} (nouvel onglet)`}
+                  >
+                    <SocialGlyph kind={social.kind} className="size-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <p className="wrap py-4 text-center text-xs opacity-70" suppressHydrationWarning>
-          © {new Date().getFullYear()} {site.name} — {site.legalName}. Tous droits
-          réservés.
+
+      {/* Signature typographique */}
+      <p
+        aria-hidden="true"
+        className="pointer-events-none select-none px-4 text-center font-display text-[30vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-white/[0.06] lg:text-[22rem]"
+      >
+        HEST
+      </p>
+
+      <div className="relative border-t border-white/15">
+        <p className="wrap py-5 text-sm text-white/70" suppressHydrationWarning>
+          © {new Date().getFullYear()} {site.name} — {site.legalName}. Tous droits réservés.
         </p>
       </div>
     </footer>

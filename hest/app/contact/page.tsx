@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import {
-  Clock,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import ContactFAQ from "@/components/ContactFAQ";
 import ContactForm from "@/components/ContactForm";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/home/SectionHead";
+import Reveal from "@/components/motion/Reveal";
 import { contact } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -17,201 +13,156 @@ export const metadata: Metadata = {
     "Adresse, téléphones, WhatsApp, courriels, foire aux questions (FAQ) et formulaire de contact HEST à Lomé.",
 };
 
+const linkClass = "font-semibold text-plum-deep hover:text-plum";
+
 export default function ContactPage() {
   return (
     <>
       <PageHero
         title="Contact & FAQ"
         breadcrumb="Accueil / Contact"
+        subtitle="Une question sur nos formations, les bourses ou l'inscription ? Notre équipe vous répond."
       />
 
-      {/* SECTION CONTACT ET FORMULAIRE */}
-      <section className="section bg-base-100">
-        <div className="wrap">
-          <div className="grid gap-12 lg:grid-cols-12">
-            {/* Colonne Coordonnées */}
-            <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                Restons en Contact
-              </span>
-              <h2 className="mt-2 font-serif text-3xl font-bold text-secondary md:text-4xl">
-                Nous sommes à votre écoute
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-neutral/75">
-                Une question sur nos formations, les bourses 2026-2027 ou les démarches d&apos;inscription ? Passez au campus ou échangez directement avec notre équipe.
-              </p>
+      <section className="section">
+        <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-20">
+          <div className="lg:col-span-5">
+            <Reveal direction="fade">
+              <p className="eyebrow mb-5">Restons en contact</p>
+            </Reveal>
+            <h2 className="display-lg">Nous sommes à votre écoute</h2>
+            <p className="lead mt-5">
+              Passez au campus ou échangez directement avec notre équipe.
+            </p>
 
-              <div className="mt-8 space-y-6">
-                {/* Téléphone / WhatsApp */}
-                <div className="flex items-start gap-4 rounded-2xl border border-base-300 bg-base-100 p-5 shadow-xs">
-                  <div className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary shrink-0">
-                    <Phone className="size-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-neutral/60">
-                      Téléphone & WhatsApp
-                    </p>
-                    <div className="mt-1 space-y-1 text-sm font-semibold text-secondary">
-                      <p>
-                        <a href={`tel:${contact.phones[0].tel}`} className="hover:text-primary">
-                          {contact.phones[0].display}
+            <Reveal as="dl" stagger={0.1} className="mt-10 divide-y divide-line border-y border-line">
+              <div className="flex gap-5 py-6">
+                <Phone className="mt-1 size-5 shrink-0 text-plum" aria-hidden />
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
+                    Téléphone &amp; WhatsApp
+                  </dt>
+                  <dd className="mt-2 space-y-1">
+                    {contact.phones.map((p, i) => (
+                      <p key={p.tel}>
+                        <a href={`tel:${p.tel}`} className={linkClass}>
+                          {p.display}
                         </a>
+                        {i === 2 ? <span className="text-ink-soft"> (fixe)</span> : null}
                       </p>
-                      <p>
-                        <a href={`tel:${contact.phones[1].tel}`} className="hover:text-primary">
-                          {contact.phones[1].display}
-                        </a>
-                      </p>
-                      <p>
-                        <a href={`tel:${contact.phones[2].tel}`} className="hover:text-primary">
-                          {contact.phones[2].display} (Fixe)
-                        </a>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* E-mails */}
-                <div className="flex items-start gap-4 rounded-2xl border border-base-300 bg-base-100 p-5 shadow-xs">
-                  <div className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary shrink-0">
-                    <Mail className="size-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-neutral/60">
-                      Adresses Électroniques
-                    </p>
-                    <div className="mt-1 space-y-1 text-sm font-semibold text-secondary">
-                      <p>
-                        <a href={`mailto:${contact.emails.admission}`} className="hover:text-primary">
-                          {contact.emails.admission}
-                        </a>
-                      </p>
-                      <p>
-                        <a href={`mailto:${contact.emails.general}`} className="hover:text-primary">
-                          {contact.emails.general}
-                        </a>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Adresse */}
-                <div className="flex items-start gap-4 rounded-2xl border border-base-300 bg-base-100 p-5 shadow-xs">
-                  <div className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary shrink-0">
-                    <MapPin className="size-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-neutral/60">
-                      Campus Universitaire
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-secondary">
-                      {contact.addressLine}
-                    </p>
-                    <p className="text-xs text-neutral/70">{contact.postal}</p>
-                  </div>
-                </div>
-
-                {/* Horaires */}
-                <div className="flex items-start gap-4 rounded-2xl border border-accent/30 bg-accent/10 p-5">
-                  <div className="grid size-11 place-items-center rounded-xl bg-accent/20 text-secondary shrink-0">
-                    <Clock className="size-5 text-secondary" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-secondary">
-                      Horaires d&apos;Ouverture
-                    </p>
-                    <p className="mt-1 text-xs text-secondary font-medium">
-                      Lundi – Vendredi : 08h00 à 18h00
-                    </p>
-                    <p className="text-xs text-secondary font-medium">
-                      Samedi : 08h00 à 13h00
-                    </p>
-                  </div>
+                    ))}
+                  </dd>
                 </div>
               </div>
-
-              {/* Bouton WhatsApp direct */}
-              <div className="mt-6">
-                <a
-                  href={`https://wa.me/22891245050?text=${encodeURIComponent("Bonjour HEST, j'aimerais avoir plus de renseignements.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md hover:brightness-105 transition-all"
-                >
-                  <MessageCircle className="size-4" />
-                  Discuter avec un conseiller sur WhatsApp
-                </a>
-              </div>
-            </div>
-
-            {/* Colonne Formulaire */}
-            <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-base-300 bg-base-100 p-8 shadow-sm">
-                <div className="border-b border-base-200 pb-5">
-                  <h3 className="font-serif text-2xl font-bold text-secondary">
-                    Envoyer un message
-                  </h3>
-                  <p className="mt-1 text-xs text-neutral/70">
-                    Remplissez ce formulaire et notre secrétariat vous répondra dans les 24h ouvrées.
-                  </p>
-                </div>
-                <div className="mt-6">
-                  <ContactForm />
+              <div className="flex gap-5 py-6">
+                <Mail className="mt-1 size-5 shrink-0 text-plum" aria-hidden />
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
+                    Adresses électroniques
+                  </dt>
+                  <dd className="mt-2 space-y-1">
+                    <p>
+                      <a href={`mailto:${contact.emails.admission}`} className={linkClass}>
+                        {contact.emails.admission}
+                      </a>
+                    </p>
+                    <p>
+                      <a href={`mailto:${contact.emails.general}`} className={linkClass}>
+                        {contact.emails.general}
+                      </a>
+                    </p>
+                  </dd>
                 </div>
               </div>
-            </div>
+              <div className="flex gap-5 py-6">
+                <MapPin className="mt-1 size-5 shrink-0 text-plum" aria-hidden />
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
+                    Campus
+                  </dt>
+                  <dd className="mt-2">
+                    <p className="font-semibold text-plum-deep">{contact.addressLine}</p>
+                    <p className="text-ink-soft">{contact.postal}</p>
+                  </dd>
+                </div>
+              </div>
+              <div className="flex gap-5 py-6">
+                <Clock className="mt-1 size-5 shrink-0 text-plum" aria-hidden />
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
+                    Horaires d&apos;ouverture
+                  </dt>
+                  <dd className="mt-2">
+                    <p>Lundi – Vendredi : 08h00 à 18h00</p>
+                    <p>Samedi : 08h00 à 13h00</p>
+                  </dd>
+                </div>
+              </div>
+            </Reveal>
+
+            <a
+              href={`https://wa.me/22891245050?text=${encodeURIComponent(
+                "Bonjour HEST, j'aimerais avoir plus de renseignements."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-hest btn-outline mt-8 w-full sm:w-auto"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              Écrire sur WhatsApp
+              <span className="sr-only"> (nouvel onglet)</span>
+            </a>
           </div>
+
+          <Reveal className="lg:col-span-7">
+            <div className="rounded-lg border border-line bg-white p-7 shadow-[0_30px_60px_-40px_rgba(24,9,39,0.4)] sm:p-10">
+              <h2 className="font-serif text-3xl">Envoyer un message</h2>
+              <p className="mt-2 text-ink-soft">
+                Notre secrétariat vous répond sous 24 h ouvrées.
+              </p>
+              <div className="mt-8">
+                <ContactForm />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* SECTION FAQ (FOIRE AUX QUESTIONS) */}
-      <section className="section border-t border-base-300 bg-base-200/50">
-        <div className="wrap">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-primary">
-              Foire Aux Questions (FAQ)
-            </span>
-            <h2 className="mt-2 font-serif text-3xl text-secondary md:text-4xl">
-              Les réponses à vos questions
-            </h2>
-            <p className="mt-3 text-sm text-neutral/75 md:text-base">
-              Retrouvez ici les réponses aux interrogations les plus fréquentes concernant les admissions, les bourses et la vie de campus.
-            </p>
+      <section className="surface-mist section">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-20">
+          <div className="lg:col-span-4">
+            <SectionHead
+              eyebrow="Foire aux questions"
+              title="Les réponses à vos questions"
+              intro="Admissions, bourses, vie de campus : l'essentiel en quelques lignes."
+            />
           </div>
-
-          <div className="mx-auto mt-12 max-w-3xl">
+          <div className="lg:col-span-8">
             <ContactFAQ />
           </div>
         </div>
       </section>
 
-      {/* SECTION LOCALISATION */}
-      <section className="section bg-base-100">
-        <div className="wrap">
-          <div className="rounded-3xl border border-base-300 bg-base-200/40 p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Accès au campus
-                </span>
-                <h3 className="font-serif text-2xl font-bold text-secondary">
-                  Comment nous trouver à Lomé ?
-                </h3>
-                <p className="mt-1 text-xs md:text-sm text-neutral/70">
-                  Situé sur l&apos;Avenue Jean-Paul II à Tokoin Wuiti, le campus est facilement accessible en transport ou taxi, juste avant la Polyclinique le Cœur.
-                </p>
-              </div>
-              <a
-                href="https://maps.google.com/?q=Tokoin+Wuiti+Lome+Togo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-secondary px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-secondary/90 transition-all"
-              >
-                <MapPin className="size-4 text-accent" />
-                Ouvrir sur Google Maps
-              </a>
-            </div>
+      <section className="section !py-16">
+        <div className="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-3">Accès au campus</p>
+            <h2 className="display-md">Comment nous trouver à Lomé ?</h2>
+            <p className="mt-3 text-ink-soft">
+              Situé sur l&apos;Avenue Jean-Paul II à Tokoin Wuiti, le campus est facilement
+              accessible en transport ou en taxi, juste avant la Polyclinique le Cœur.
+            </p>
           </div>
+          <a
+            href="https://maps.google.com/?q=Tokoin+Wuiti+Lome+Togo"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-hest btn-solid shrink-0"
+          >
+            <MapPin className="size-4" aria-hidden />
+            Ouvrir sur Google Maps
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
         </div>
       </section>
     </>

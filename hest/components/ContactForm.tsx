@@ -1,72 +1,72 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { contact } from "@/data/site";
 
+const fieldClass =
+  "mt-2 w-full rounded-2xl border border-ink-soft/40 bg-white px-5 py-3.5 text-ink placeholder:text-ink-soft/70 focus:border-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-plum/40";
+
+/** Compose le message et ouvre le client e-mail de l'utilisateur, adressé à l'équipe d'admission. */
 export default function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
+  const [sent, setSent] = useState(false);
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    setStatus("loading");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error("fail");
-      setStatus("ok");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(String(data.get("subject") ?? ""));
+    const body = encodeURIComponent(
+      `${data.get("message") ?? ""}\n\n—\n${data.get("name") ?? ""}\n${data.get("email") ?? ""}`
+    );
+    window.location.href = `mailto:${contact.emails.admission}?subject=${subject}&body=${body}`;
+    setSent(true);
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="form-control">
-          <span className="mb-1 text-sm font-medium">Nom</span>
-          <input name="name" required className="input input-bordered rounded-sm" />
-        </label>
-        <label className="form-control">
-          <span className="mb-1 text-sm font-medium">E-mail</span>
+    <form onSubmit={onSubmit} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="c-name" className="font-semibold">
+            Nom complet <span aria-hidden="true">*</span>
+          </label>
+          <input id="c-name" name="name" required autoComplete="name" className={fieldClass} />
+        </div>
+        <div>
+          <label htmlFor="c-email" className="font-semibold">
+            Adresse e-mail <span aria-hidden="true">*</span>
+          </label>
           <input
+            id="c-email"
             name="email"
             type="email"
             required
-            className="input input-bordered rounded-sm"
+            autoComplete="email"
+            className={fieldClass}
           />
-        </label>
+        </div>
       </div>
-      <label className="form-control block">
-        <span className="mb-1 text-sm font-medium">Objet</span>
-        <input name="subject" required className="input input-bordered w-full rounded-sm" />
-      </label>
-      <label className="form-control block">
-        <span className="mb-1 text-sm font-medium">Message</span>
-        <textarea
-          name="message"
-          required
-          rows={6}
-          className="textarea textarea-bordered w-full rounded-sm"
-        />
-      </label>
-      <button type="submit" className="btn btn-primary rounded-sm" disabled={status === "loading"}>
-        {status === "loading" ? "Envoi…" : "Envoyer"}
+      <div>
+        <label htmlFor="c-subject" className="font-semibold">
+          Objet <span aria-hidden="true">*</span>
+        </label>
+        <input id="c-subject" name="subject" required className={fieldClass} />
+      </div>
+      <div>
+        <label htmlFor="c-message" className="font-semibold">
+          Message <span aria-hidden="true">*</span>
+        </label>
+        <textarea id="c-message" name="message" required rows={6} className={fieldClass} />
+      </div>
+      <p className="text-sm text-ink-soft">Les champs marqués d&apos;un * sont obligatoires.</p>
+      <button type="submit" className="btn-hest btn-solid">
+        Envoyer le message
+        <ArrowRight className="size-4" aria-hidden />
       </button>
-      {status === "ok" ? (
-        <p className="text-sm text-success" role="status">
-          Message reçu. L’envoi e-mail sera branché ultérieurement.
-        </p>
-      ) : null}
-      {status === "error" ? (
-        <p className="text-sm text-error" role="alert">
-          Impossible d’envoyer pour le moment. Écrivez-nous à admission@hest-edu.net.
-        </p>
-      ) : null}
+      <p aria-live="polite" className="text-sm text-ink-soft">
+        {sent
+          ? `Votre messagerie s'ouvre avec le message prêt à envoyer. Sans application de messagerie, écrivez-nous à ${contact.emails.admission}.`
+          : ""}
+      </p>
     </form>
   );
 }

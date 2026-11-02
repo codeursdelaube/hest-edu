@@ -23,6 +23,11 @@ export default function InstitutionalVideo({
     if (!el) return;
     el.muted = true;
     el.defaultMuted = true;
+    // Accessibilité : pas de lecture automatique si l'utilisateur réduit les animations.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.pause();
+      return;
+    }
     const play = () => {
       el.play()
         .then(() => setStatus("ready"))
@@ -51,13 +56,13 @@ export default function InstitutionalVideo({
         loop
         playsInline
         controls={controls}
-        preload="auto"
+        preload="metadata"
         aria-label={label}
         onError={() => setStatus("error")}
         onPlaying={() => setStatus("ready")}
       />
       {status === "error" ? (
-        <p className="mt-3 text-sm text-error">
+        <p className="mt-3 text-sm text-error" role="alert">
           Impossible de lire la vidéo. Vérifiez que le fichier public/hest-video.mp4
           est bien accessible.
         </p>

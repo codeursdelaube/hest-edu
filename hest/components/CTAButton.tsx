@@ -1,32 +1,33 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "ghost" | "accent";
+  variant?: "primary" | "ghost" | "accent" | "outline";
+  arrow?: boolean;
   className?: string;
 };
+
+const variants = {
+  primary: "btn-solid",
+  accent: "btn-light",
+  outline: "btn-outline",
+  ghost: "btn-outline-light",
+} as const;
 
 export default function CTAButton({
   href,
   children,
   variant = "primary",
+  arrow = true,
   className = "",
 }: Props) {
-  const styles =
-    variant === "primary"
-      ? "bg-primary text-primary-content hover:bg-primary/90"
-      : variant === "accent"
-        ? "bg-accent text-accent-content hover:bg-accent/90"
-        : "border border-white/70 bg-transparent text-white hover:bg-white hover:text-secondary";
-
   return (
-    <Link
-      href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3 text-sm font-semibold tracking-wide transition-colors ${styles} ${className}`}
-    >
-      {children}
+    <Link href={href} className={`btn-hest ${variants[variant]} ${className}`}>
+      <span>{children}</span>
+      {arrow ? <ArrowRight className="size-4 shrink-0" aria-hidden /> : null}
     </Link>
   );
 }

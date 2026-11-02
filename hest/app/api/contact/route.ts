@@ -12,6 +12,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  // Branchement e-mail / CRM à prévoir.
+  // Route conservée pour un futur envoi côté serveur ; le formulaire public utilise mailto.
   return NextResponse.json({ ok: true });
 }

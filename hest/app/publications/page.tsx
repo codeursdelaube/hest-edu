@@ -1,19 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import {
-  Calendar,
-  Clock,
-  Database,
-  Filter,
-  Newspaper,
-  Search,
-  User,
-  X,
-} from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
+import CTAButton from "@/components/CTAButton";
 import PageHero from "@/components/PageHero";
+import SectionHead from "@/components/home/SectionHead";
+import { gsap, useMotion } from "@/components/motion/useMotion";
 import { initialPublications, Publication } from "@/data/publications";
 
 const categories = [
@@ -28,139 +21,149 @@ export default function PublicationsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("Toutes");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeArticle, setActiveArticle] = useState<Publication | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const grid = useRef<HTMLUListElement>(null);
 
-  const filteredPublications = initialPublications.filter((pub) => {
-    const matchesCategory =
-      selectedCategory === "Toutes" || pub.category === selectedCategory;
+  const q = searchQuery.toLowerCase();
+  const filtered = initialPublications.filter((pub) => {
+    const matchesCategory = selectedCategory === "Toutes" || pub.category === selectedCategory;
     const matchesSearch =
-      pub.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      pub.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      pub.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+      pub.title.toLowerCase().includes(q) ||
+      pub.excerpt.toLowerCase().includes(q) ||
+      pub.tags.some((tag) => tag.toLowerCase().includes(q));
     return matchesCategory && matchesSearch;
   });
+
+  // Les cartes réapparaissent en cascade à chaque changement de filtre.
+  useMotion(
+    grid,
+    () => {
+      if (!grid.current) return;
+      gsap.from(grid.current.children, {
+        autoAlpha: 0,
+        y: 28,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform",
+      });
+    },
+    [selectedCategory, searchQuery]
+  );
+
+  useEffect(() => {
+    if (!activeArticle) return;
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setActiveArticle(null);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      previous?.focus();
+    };
+  }, [activeArticle]);
 
   return (
     <>
       <PageHero
-        title="Publications & Actualités"
+        title="Publications et actualités"
         breadcrumb="Accueil / Publications"
+        subtitle="La vie académique, les appels à candidature et les innovations de la HEST."
       />
 
-      {/* MODAL ARTICLE COMPLET */}
-      {activeArticle && (
+      {activeArticle ? (
         <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-plum-night/90 p-4"
           onClick={() => setActiveArticle(null)}
         >
-          <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-base-100 p-6 md:p-8 shadow-2xl"
+          <article
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="article-title"
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-lg bg-white p-6 shadow-2xl md:p-10"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeRef}
+              type="button"
               onClick={() => setActiveArticle(null)}
-              className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-base-200 text-secondary hover:bg-base-300 transition-colors"
-              aria-label="Fermer"
+              className="absolute right-4 top-4 grid size-11 place-items-center rounded-md bg-plum-mist text-plum-deep hover:bg-line"
+              aria-label="Fermer l'article"
             >
-              <X className="size-5" />
+              <X className="size-5" aria-hidden />
             </button>
 
-            <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-              {activeArticle.category}
-            </span>
-
-            <h3 className="mt-4 font-serif text-2xl font-bold text-secondary md:text-3xl">
+            <p className="eyebrow">{activeArticle.category}</p>
+            <h2 id="article-title" className="display-md mt-4 pr-12">
               {activeArticle.title}
-            </h3>
+            </h2>
+            <p className="mt-4 border-b border-line pb-5 text-sm text-ink-soft">
+              {activeArticle.date} · {activeArticle.readTime} de lecture · {activeArticle.author}
+            </p>
 
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-neutral/70 border-b border-base-200 pb-4">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="size-3.5 text-primary" />
-                {activeArticle.date}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="size-3.5 text-primary" />
-                {activeArticle.readTime} de lecture
-              </span>
-              <span className="flex items-center gap-1.5">
-                <User className="size-3.5 text-primary" />
-                {activeArticle.author}
-              </span>
+            <div className="relative mt-6 aspect-video overflow-hidden rounded-md">
+              <Image src={activeArticle.image} alt="" fill sizes="48rem" className="object-cover" />
             </div>
 
-            <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-2xl">
-              <Image
-                src={activeArticle.image}
-                alt={activeArticle.title}
-                fill
-                className="object-cover"
-              />
+            <div className="mt-6 space-y-4 text-lg">
+              <p className="font-semibold text-plum-deep">{activeArticle.excerpt}</p>
+              <p className="text-ink-soft">{activeArticle.content}</p>
             </div>
 
-            <div className="mt-6 text-sm leading-relaxed text-neutral/85 space-y-4">
-              <p className="font-semibold text-secondary text-base">
-                {activeArticle.excerpt}
-              </p>
-              <p>{activeArticle.content}</p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-base-200">
+            <ul className="mt-8 flex flex-wrap gap-2 border-t border-line pt-5">
               {activeArticle.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-base-200 px-3 py-1 text-xs text-neutral/70 font-medium"
-                >
+                <li key={tag} className="rounded bg-plum-mist px-3 py-1 text-sm text-ink-soft">
                   #{tag}
-                </span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </article>
         </div>
-      )}
+      ) : null}
 
-      {/* SECTION PRINCIPALE */}
-      <section className="section bg-base-100">
+      <section className="section">
         <div className="wrap">
-          {/* Entête avec filtres et recherche */}
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between border-b border-base-300 pb-8">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-                <Newspaper className="size-3.5" />
-                Actualités & Recherches HEST
-              </span>
-              <h2 className="mt-2 font-serif text-3xl font-bold text-secondary md:text-4xl">
-                Publications officielles
-              </h2>
-              <p className="mt-1 text-sm text-neutral/70">
-                Suivez la vie académique, les appels à candidature et les innovations de notre établissement.
-              </p>
-            </div>
+          <SectionHead
+            eyebrow="Actualités HEST"
+            title="Publications officielles"
+            action={
+              <div role="search" className="relative w-full md:w-80">
+                <label htmlFor="pub-search" className="sr-only">
+                  Rechercher un article
+                </label>
+                <Search
+                  className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-soft"
+                  aria-hidden
+                />
+                <input
+                  id="pub-search"
+                  type="search"
+                  placeholder="Rechercher un article…"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="h-12 w-full rounded-md border border-ink-soft/40 bg-white pl-12 pr-4 text-ink placeholder:text-ink-soft/70 focus:border-plum focus:outline-none"
+                />
+              </div>
+            }
+          />
 
-            {/* Barre de recherche */}
-            <div className="relative w-full md:w-72">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-neutral/40" />
-              <input
-                type="text"
-                placeholder="Rechercher un article…"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="input input-sm w-full rounded-full border-base-300 bg-base-200/50 pl-10 text-xs focus:border-primary focus:outline-none"
-              />
-            </div>
-          </div>
-
-          {/* Onglets Catégories */}
-          <div className="mt-8 flex flex-wrap items-center gap-2">
-            <Filter className="size-4 text-neutral/50 mr-1 hidden sm:block" />
+          <div
+            role="group"
+            aria-label="Filtrer par catégorie"
+            className="mt-10 flex flex-wrap gap-2 border-b border-line pb-6"
+          >
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={selectedCategory === cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`rounded-md border px-4 py-2.5 text-[0.95rem] font-semibold transition-colors ${
                   selectedCategory === cat
-                    ? "bg-secondary text-white shadow-sm"
-                    : "border border-base-300 bg-base-100 text-neutral/70 hover:bg-base-200"
+                    ? "border-plum bg-plum text-white"
+                    : "border-line bg-white text-ink hover:border-plum hover:text-plum"
                 }`}
               >
                 {cat}
@@ -168,99 +171,73 @@ export default function PublicationsPage() {
             ))}
           </div>
 
-          {/* Grille des publications */}
-          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredPublications.map((pub) => (
-              <article
-                key={pub.id}
-                onClick={() => setActiveArticle(pub)}
-                className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-base-300 bg-base-100 shadow-xs transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg cursor-pointer"
-              >
-                <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-base-200">
+          <p className="sr-only" role="status" aria-live="polite">
+            {filtered.length} publication{filtered.length > 1 ? "s" : ""} affichée
+            {filtered.length > 1 ? "s" : ""}
+          </p>
+
+          <ul ref={grid} className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((pub) => (
+              <li key={pub.id}>
+                <button
+                  type="button"
+                  onClick={() => setActiveArticle(pub)}
+                  className="group block w-full text-left"
+                >
+                  <span className="relative block aspect-[16/10] overflow-hidden rounded-lg bg-plum-deep">
                     <Image
                       src={pub.image}
-                      alt={pub.title}
+                      alt=""
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                      className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                     />
-                    <div className="absolute left-4 top-4">
-                      <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-secondary shadow-sm backdrop-blur-xs">
-                        {pub.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 text-xs text-neutral/60">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="size-3 text-primary" />
-                        {pub.date}
-                      </span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="size-3 text-primary" />
-                        {pub.readTime}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3 font-serif text-lg font-bold text-secondary group-hover:text-primary transition-colors">
-                      {pub.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-neutral/70 line-clamp-3">
-                      {pub.excerpt}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-6 pt-0">
-                  <div className="flex items-center justify-between border-t border-base-200 pt-4 text-xs">
-                    <span className="font-semibold text-primary">Lire l&apos;article →</span>
-                    <span className="text-neutral/50 font-medium">{pub.author}</span>
-                  </div>
-                </div>
-              </article>
+                  </span>
+                  <span className="mt-5 block text-xs font-bold uppercase tracking-[0.14em] text-orchid">
+                    {pub.category}
+                  </span>
+                  <span className="mt-2 block font-serif text-2xl leading-snug transition-colors group-hover:text-plum">
+                    {pub.title}
+                  </span>
+                  <span className="mt-3 line-clamp-3 block text-[0.95rem] text-ink-soft">
+                    {pub.excerpt}
+                  </span>
+                  <span className="mt-4 flex items-center justify-between text-sm text-ink-soft">
+                    <span>
+                      {pub.date} · {pub.readTime}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-bold text-plum">
+                      Lire <ArrowRight className="size-4" aria-hidden />
+                    </span>
+                  </span>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {filteredPublications.length === 0 && (
-            <div className="mt-12 rounded-2xl border border-dashed border-base-300 p-12 text-center">
-              <p className="text-sm text-neutral/60">
-                Aucune publication ne correspond à votre recherche.
-              </p>
+          {filtered.length === 0 ? (
+            <div className="mt-12 rounded-lg border border-dashed border-ink-soft/40 p-12 text-center">
+              <p className="text-ink-soft">Aucune publication ne correspond à votre recherche.</p>
               <button
+                type="button"
                 onClick={() => {
                   setSelectedCategory("Toutes");
                   setSearchQuery("");
                 }}
-                className="mt-3 text-xs font-bold text-primary hover:underline"
+                className="btn-hest btn-outline mt-5"
               >
                 Réinitialiser les filtres
               </button>
             </div>
-          )}
+          ) : null}
 
-          {/* BANDEAU INFORMATIF : PRÊT POUR LA BASE DE DONNÉES */}
-          <div className="mt-16 rounded-2xl border border-dashed border-primary/30 bg-primary/5 p-6 text-xs text-neutral/75 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary shrink-0">
-                <Database className="size-4" />
-              </div>
-              <div>
-                <p className="font-bold text-secondary">
-                  Module Publications prêt pour connexion Base de Données
-                </p>
-                <p className="mt-0.5 text-neutral/60">
-                  Structure de données typée dans <code className="font-mono text-primary">data/publications.ts</code> prête à être raccordée à votre API ou base de données.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-base-100 px-4 py-2 font-semibold text-secondary border border-base-300 hover:bg-base-200 transition-all shrink-0"
-            >
-              Proposer un article
-            </Link>
+          <div className="mt-20 flex flex-col gap-5 border-t border-line pt-10 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-lg text-ink-soft">
+              Une actualité à partager ou une question sur nos publications ?
+            </p>
+            <CTAButton href="/contact" variant="outline">
+              Contacter la rédaction
+            </CTAButton>
           </div>
         </div>
       </section>

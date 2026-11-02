@@ -28,14 +28,14 @@ export const contact = {
   socials: [
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/hest-%C3%A9tablissement-d-enseignement-sup%C3%A9rieur-52a7802a3",
+      href: "https://www.linkedin.com/company/146772480",
       kind: "linkedin" as const,
     },
     { label: "Instagram", href: "", kind: "instagram" as const },
     { label: "Facebook", href: "", kind: "facebook" as const },
     {
       label: "TikTok",
-      href: "https://www.tiktok.com/@h.e.s.t.togo",
+      href: "https://www.tiktok.com/@h.e.s.t.togo?lang=fr",
       kind: "tiktok" as const,
     },
   ],
