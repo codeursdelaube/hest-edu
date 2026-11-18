@@ -4,59 +4,49 @@ export const domainVisuals: Record<
 > = {
   "sciences-technologies": {
     image: "/domaines/code.jpg",
-    alt: "Étudiants noirs travaillant ensemble sur du code informatique",
+    alt: "Étudiants travaillant ensemble sur du code informatique",
     teaser: "Informatique, génie logiciel, électronique et sciences de l’ingénieur.",
   },
   "economie-gestion": {
-    image: "/domaines/equipe.jpg",
-    alt: "Équipe de jeunes professionnels noirs en réunion de gestion",
+    image: "/student/sud1.jpeg",
+    alt: "Étudiante de la HEST en gestion d'entreprise et entrepreneuriat",
     teaser: "Banque, finance, entrepreneuriat et management des organisations.",
   },
   juridique: {
-    image: "/domaines/ordi.jpg",
-    alt: "Séminaire de formation avec des professionnels noirs",
+    image: "/student/im1.jpeg",
+    alt: "Étudiante de la HEST consultant les codes juridiques en bibliothèque",
     teaser: "Droit, sciences politiques et administration.",
   },
   "homme-societe": {
-    image: "/domaines/media.jpg",
-    alt: "Enregistrement d’un podcast, communication et médias",
+    image: "/student/im3.jpeg",
+    alt: "Étudiante de la HEST en communication et médias numériques",
     teaser: "Journalisme, cinéma, communication et métiers du tourisme.",
-  },
-  agronomie: {
-    image: "/domaines/agro.jpg",
-    alt: "Travailleur agricole en Afrique, production végétale",
-    teaser: "Agroéconomie, productions et agrobusiness.",
-  },
-  lettres: {
-    image: "/domaines/langues.jpg",
-    alt: "Étudiante avec des dossiers, campus et langues",
-    teaser: "Traduction, interprétation et industrie de la langue.",
   },
 };
 
 export const focusMetiers = [
   {
     title: "Informatique & génie logiciel",
-    image: "/domaines/woc3.jpg",
-    alt: "Développeuse noire travaillant sur un ordinateur portable",
+    image: "/student/im4.jpeg",
+    alt: "Étudiant de la HEST sur poste informatique et développement",
     href: "/formations#sciences-technologies",
   },
   {
     title: "Électronique",
     image: "/domaines/electronique.jpg",
-    alt: "Technicien noir en atelier de précision",
+    alt: "Technicien en atelier de précision",
     href: "/formations#sciences-technologies",
   },
   {
     title: "Droit",
-    image: "/domaines/ordi.jpg",
-    alt: "Professionnels noirs en formation juridique et administrative",
+    image: "/student/im2.jpeg",
+    alt: "Étudiante de la HEST en sciences juridiques et politiques",
     href: "/formations#juridique",
   },
   {
     title: "Gestion",
-    image: "/domaines/equipe.jpg",
-    alt: "Réunion d’équipe en sciences de gestion",
+    image: "/student/sud1.jpeg",
+    alt: "Étudiante de la HEST en gestion et entrepreneuriat",
     href: "/formations#economie-gestion",
   },
 ];

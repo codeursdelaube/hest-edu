@@ -6,7 +6,7 @@ import PageHero from "@/components/PageHero";
 export const metadata: Metadata = {
   title: "Formations",
   description:
-    "Parcours BTS, Licence et Master à la HEST : six domaines, mentions et spécialités.",
+    "Parcours BTS, Licence et Master à la HEST : quatre domaines, mentions et spécialités.",
 };
 
 export default function FormationsPage() {
@@ -15,7 +15,7 @@ export default function FormationsPage() {
       <PageHero
         title="Formations"
         breadcrumb="Accueil / Formations"
-        subtitle="Six domaines, trois cycles : choisissez un cycle, puis ouvrez les mentions pour consulter les spécialités."
+        subtitle="Quatre domaines, trois cycles : choisissez un cycle, puis ouvrez les mentions pour consulter les spécialités."
       />
       <section className="section">
         <div className="wrap">

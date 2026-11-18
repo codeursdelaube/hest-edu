@@ -25,7 +25,7 @@ export default function DomainsRail() {
     if (!desktop || !viewport.current || !track.current) return;
     const vp = viewport.current;
     const tr = track.current;
-    vp.style.overflowX = "visible";
+    vp.style.overflowX = "clip";
 
     const distance = () => Math.max(0, tr.scrollWidth - window.innerWidth);
     gsap.to(tr, {
@@ -53,13 +53,13 @@ export default function DomainsRail() {
   return (
     <section
       ref={root}
-      className="aurora on-dark flex flex-col justify-center py-20 text-white lg:min-h-screen lg:py-0"
+      className="aurora on-dark relative flex flex-col justify-center overflow-hidden py-20 text-white lg:min-h-screen lg:py-0"
     >
       <div className="wrap w-full lg:pt-10">
         <SectionHead
           dark
           eyebrow="Offre de formation"
-          title="Six grands domaines, trois cycles"
+          title="Quatre grands domaines, trois cycles"
           intro="Faites défiler pour parcourir nos domaines : chacun regroupe des mentions et des spécialités, du BTS au Master."
           action={
             <CTAButton href="/formations" variant="accent">
@@ -71,7 +71,7 @@ export default function DomainsRail() {
 
       <div
         ref={viewport}
-        className="no-scrollbar mt-12 snap-x snap-mandatory overflow-x-auto pb-4 lg:mt-14 lg:snap-none lg:overflow-visible lg:pb-0"
+        className="no-scrollbar mt-12 w-full snap-x snap-mandatory overflow-x-auto pb-4 lg:mt-14 lg:snap-none lg:overflow-x-clip lg:pb-0"
       >
         <ul
           ref={track}

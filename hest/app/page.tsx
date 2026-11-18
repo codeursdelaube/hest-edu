@@ -26,8 +26,6 @@ const marqueeItems = [
   "Économie et Gestion",
   "Droit",
   "Communication",
-  "Agronomie",
-  "Lettres et Langues",
 ];
 
 const cities = ["Paris", "Lyon", "Toulouse", "Bordeaux", "Nantes", "Lille", "Nice", "Rennes"];
@@ -41,8 +39,8 @@ export default function Home() {
         kicker="École d'enseignement supérieur · Lomé, Togo"
         title="Nous faisons de votre réussite notre priorité"
         subtitle="Des diplômes reconnus en BTS, Licence et Master, des partenariats pour poursuivre vos études en France et des bourses pour la rentrée 2026-2027."
-        imageSrc="/herohero.png"
-        imageAlt="Cinq étudiants de la HEST en tenue officielle, cravate violette au logo de l'école"
+        imageSrc="/student/stud.jpeg"
+        imageAlt="Étudiants et diplômés de la HEST réunis sur le campus"
         cta={{ href: "/inscription", label: "S'inscrire en ligne" }}
         secondaryCta={{ href: "/formations", label: "Explorer les formations" }}
       />
@@ -77,8 +75,8 @@ export default function Home() {
 
             <Parallax className="min-h-[22rem] rounded-3xl lg:col-span-5" amount={6}>
               <Image
-                src="/soutenance.jpg"
-                alt="Diplômée de la HEST présentant son mémoire de soutenance"
+                src="/student/souss.jpeg"
+                alt="Diplômée de la HEST en toge officielle"
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"
@@ -149,7 +147,7 @@ export default function Home() {
             intro="Tenue officielle, travail en équipe, outils numériques : à la HEST, on apprend à être professionnel dès le premier jour."
           />
           <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-12 lg:grid-rows-2">
-            <Parallax className="aspect-[4/3] rounded-3xl lg:col-span-7 lg:row-span-2 lg:aspect-auto" amount={4}>
+            <Parallax className="aspect-[4/3] rounded-3xl lg:col-span-7 lg:row-span-2 lg:h-full lg:min-h-[32rem]" amount={4}>
               <Image
                 src="/campus-groupe.jpeg"
                 alt="Trois étudiants de la HEST posant ensemble devant un tableau"
@@ -158,7 +156,7 @@ export default function Home() {
                 className="object-cover"
               />
             </Parallax>
-            <Parallax className="aspect-[4/3] rounded-3xl lg:col-span-5 lg:aspect-auto" amount={5}>
+            <Parallax className="aspect-[4/3] rounded-3xl lg:col-span-5 lg:aspect-[16/10] lg:min-h-[15rem]" amount={5}>
               <Image
                 src="/campus-etudiant-sourire.jpg"
                 alt="Étudiant souriant derrière son ordinateur portable"
@@ -167,7 +165,7 @@ export default function Home() {
                 className="object-cover object-[50%_35%]"
               />
             </Parallax>
-            <Parallax className="aspect-[4/3] rounded-3xl lg:col-span-5 lg:aspect-auto" amount={5}>
+            <Parallax className="aspect-[4/3] rounded-3xl lg:col-span-5 lg:aspect-[16/10] lg:min-h-[15rem]" amount={5}>
               <Image
                 src="/campus-etudiant.jpeg"
                 alt="Étudiant de la HEST travaillant sur son ordinateur en salle informatique"

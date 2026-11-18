@@ -70,7 +70,7 @@ export const inscriptionOnlineUrl = "";
 // TODO Eric : coller ici l’URL du formulaire d’inscription en ligne.
 
 export const about = {
-  title: "Qui sommes-nous ?",
+  title: "HEST",
   paragraphs: [
     "La HEST (École des Hautes Études de Sciences et Technologies) est un établissement d'enseignement supérieur engagé dans la formation d'une nouvelle génération de professionnels compétents, innovants et responsables. Notre mission est d'offrir un enseignement de qualité, axé sur l'excellence académique, la pratique professionnelle et l'ouverture sur le monde.",
     "Depuis sa création, la HEST s'attache à développer des programmes adaptés aux réalités du marché du travail et aux enjeux du développement, en mettant l'accent sur les compétences, la créativité et l'esprit d'initiative.",
@@ -83,7 +83,7 @@ export const about = {
 };
 
 export const stats = [
-  { value: 6, suffix: "", label: "Grands domaines de formation" },
+  { value: 4, suffix: "", label: "Grands domaines de formation" },
   { value: 3, suffix: "", label: "Cycles : BTS, Licence, Master" },
   { value: 13, suffix: "", label: "Campus partenaires en France" },
   { value: 1, suffix: "", label: "Campus à Lomé, Togo" },

@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <TopBar />
         <Header />
-        <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
+        <main id="contenu" tabIndex={-1} className="flex-1 outline-none overflow-x-clip">
           {children}
         </main>
         <Footer />

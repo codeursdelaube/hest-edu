@@ -16,10 +16,10 @@ type Props = {
 
 /** Photo associée à chaque rubrique (clé : dernier élément du fil d'Ariane). */
 const photos: Record<string, { src: string; alt: string; position?: string }> = {
-  Formations: { src: "/domaines/code.jpg", alt: "Étudiants travaillant ensemble sur du code" },
-  "Fiches Métiers": { src: "/domaines/woc3.jpg", alt: "Développeuse devant son ordinateur portable" },
+  Formations: { src: "/student/im4.jpeg", alt: "Étudiant de la HEST sur poste informatique", position: "50% 30%" },
+  "Fiches Métiers": { src: "/student/im3.jpeg", alt: "Étudiante de la HEST sur ordinateur", position: "50% 25%" },
   Bourses: {
-    src: "/soutenance.jpg",
+    src: "/student/souss.jpeg",
     alt: "Diplômée de la HEST présentant son mémoire de soutenance",
     position: "50% 25%",
   },
@@ -28,7 +28,7 @@ const photos: Record<string, { src: string; alt: string; position?: string }> = 
     alt: "Étudiants de la HEST en tenue officielle",
     position: "50% 30%",
   },
-  Publications: { src: "/biblio.avif", alt: "Bibliothèque du campus" },
+  Publications: { src: "/student/im1.jpeg", alt: "Étudiante à la bibliothèque de la HEST", position: "50% 25%" },
   Contact: {
     src: "/campus-etudiant-sourire.jpg",
     alt: "Étudiant souriant derrière son ordinateur",

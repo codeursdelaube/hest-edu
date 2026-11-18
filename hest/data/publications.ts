@@ -29,7 +29,7 @@ export const initialPublications: Publication[] = [
     author: "Direction Académique",
     date: "12 Octobre 2026",
     readTime: "3 min",
-    image: "/Hero.jpg",
+    image: "/student/stud.jpeg",
     tags: ["Bourses", "Admission", "Excellence"],
   },
   {
@@ -44,7 +44,7 @@ export const initialPublications: Publication[] = [
     author: "Relations Internationales",
     date: "28 Septembre 2026",
     readTime: "4 min",
-    image: "/soutenance.jpg",
+    image: "/student/souss.jpeg",
     tags: ["International", "France", "Mobilité", "FIGS"],
   },
   {
@@ -59,7 +59,7 @@ export const initialPublications: Publication[] = [
     author: "Service Communication",
     date: "15 Septembre 2026",
     readTime: "2 min",
-    image: "/biblio.avif",
+    image: "/student/im1.jpeg",
     tags: ["Campus", "Orientation", "Événement"],
   },
   {
@@ -74,7 +74,7 @@ export const initialPublications: Publication[] = [
     author: "Département Informatique",
     date: "02 Septembre 2026",
     readTime: "3 min",
-    image: "/domaines/reseaux.jpg",
+    image: "/student/im4.jpeg",
     tags: ["Informatique", "Innovation", "Laboratoire"],
   },
 ];
