@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect, useLayoutEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export { gsap, ScrollTrigger };
 
@@ -21,7 +23,7 @@ export function useMotion(
   setup: (env: MotionEnv) => void | (() => void),
   deps: unknown[] = []
 ) {
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!scope.current) return;
     const mm = gsap.matchMedia(scope.current);
     mm.add(

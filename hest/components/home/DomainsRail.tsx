@@ -16,13 +16,14 @@ import { gsap, useMotion } from "@/components/motion/useMotion";
  * Sinon : simple rail horizontal à faire glisser (tactile, clavier, mouvement réduit).
  */
 export default function DomainsRail() {
+  const wrapper = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const bar = useRef<HTMLDivElement>(null);
 
-  useMotion(root, ({ desktop }) => {
-    if (!desktop || !viewport.current || !track.current) return;
+  useMotion(wrapper, ({ desktop }) => {
+    if (!desktop || !viewport.current || !track.current || !root.current) return;
     const vp = viewport.current;
     const tr = track.current;
     vp.style.overflowX = "clip";
@@ -51,10 +52,11 @@ export default function DomainsRail() {
   });
 
   return (
-    <section
-      ref={root}
-      className="aurora on-dark relative flex flex-col justify-center overflow-hidden py-20 text-white lg:min-h-screen lg:py-0"
-    >
+    <div ref={wrapper}>
+      <section
+        ref={root}
+        className="aurora on-dark relative flex flex-col justify-center overflow-hidden py-20 text-white lg:min-h-screen lg:py-0"
+      >
       <div className="wrap w-full lg:pt-10">
         <SectionHead
           dark
@@ -126,5 +128,6 @@ export default function DomainsRail() {
         </div>
       </div>
     </section>
+    </div>
   );
 }
