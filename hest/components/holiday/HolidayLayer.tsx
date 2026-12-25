@@ -17,24 +17,29 @@ const SPLASH_STORAGE_KEY = "hest-holiday-splash-2026-seen";
  */
 export default function HolidayLayer() {
   const isHoliday = useHolidaySeason();
-  const [splashOpen, setSplashOpen] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return !sessionStorage.getItem(SPLASH_STORAGE_KEY);
-    } catch {
-      return true;
-    }
-  });
+  const [splashOpen, setSplashOpen] = useState(false);
   const [snowEnabled, setSnowEnabled] = useState(true);
 
   useEffect(() => {
     const html = document.documentElement;
     if (isHoliday) {
       html.setAttribute("data-holiday", "christmas");
-    } else {
-      html.removeAttribute("data-holiday");
+      const frame = requestAnimationFrame(() => {
+        try {
+          if (!sessionStorage.getItem(SPLASH_STORAGE_KEY)) {
+            setSplashOpen(true);
+          }
+        } catch {
+          setSplashOpen(true);
+        }
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+        html.removeAttribute("data-holiday");
+      };
     }
 
+    html.removeAttribute("data-holiday");
     return () => {
       html.removeAttribute("data-holiday");
     };
