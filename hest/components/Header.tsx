@@ -90,6 +90,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={true}
               className="nav-link"
               aria-current={isActive(item.href) ? "page" : undefined}
             >
@@ -101,12 +102,13 @@ export default function Header() {
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             href="/formations"
+            prefetch={true}
             aria-label="Rechercher une formation"
             className="grid size-11 place-items-center rounded-full text-plum-deep hover:bg-plum-mist"
           >
             <Search className="size-5" aria-hidden />
           </Link>
-          <Link href="/inscription" className="btn-hest btn-solid !min-h-12 !py-2.5">
+          <Link href="/inscription" prefetch={true} className="btn-hest btn-solid !min-h-12 !py-2.5">
             S&apos;inscrire
             <ArrowRight className="size-4" aria-hidden />
           </Link>
@@ -139,6 +141,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   data-menu-item
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
