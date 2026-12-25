@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { contact, nav, site } from "@/data/site";
 import CTAButton from "./CTAButton";
+import { HolidayFooterGarland, HolidayFooterTrees } from "./holiday/HolidayDecorations";
 
 function SocialGlyph({
   kind,
@@ -34,11 +35,15 @@ export default function Footer() {
 
   return (
     <footer className="aurora on-dark relative overflow-hidden text-white">
+      <HolidayFooterGarland />
       <div className="wrap relative pt-20 lg:pt-28">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="display-lg max-w-3xl">
-            Votre réussite commence <span className="text-gradient">ici</span>.
-          </h2>
+          <div className="flex items-end gap-5">
+            <HolidayFooterTrees />
+            <h2 className="display-lg max-w-3xl">
+              Votre réussite commence <span className="text-gradient">ici</span>.
+            </h2>
+          </div>
           <div className="flex flex-wrap gap-3">
             <CTAButton href="/inscription" variant="accent">
               Candidater en ligne

@@ -5,6 +5,7 @@ import CTAButton from "@/components/CTAButton";
 import Hero from "@/components/Hero";
 import InstitutionalVideo from "@/components/InstitutionalVideo";
 import NewsletterForm from "@/components/NewsletterForm";
+import { HolidaySectionDivider } from "@/components/holiday/HolidayDecorations";
 import DomainsRail from "@/components/home/DomainsRail";
 import Marquee from "@/components/home/Marquee";
 import PillarsSection from "@/components/home/PillarsSection";
@@ -112,6 +113,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HolidaySectionDivider />
+
       <DomainsRail />
 
       <PillarsSection />
@@ -137,6 +140,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <HolidaySectionDivider withTrees />
 
       {/* Vie de campus */}
       <section className="section">
@@ -272,6 +277,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+      <HolidaySectionDivider withTrees />
 
       {/* Rentrée */}
       <section className="section">

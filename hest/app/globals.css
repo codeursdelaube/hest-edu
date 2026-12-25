@@ -413,8 +413,19 @@ html.js-motion .hero-anim {
     scroll-behavior: auto;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .holiday-twinkle,
+  .holiday-bulb,
+  .holiday-snowflake,
+  .holiday-sparkle,
+  .holiday-float,
+  .holiday-shimmer,
+  .holiday-progress {
     animation: none !important;
+  }
+
+  .holiday-snow-layer {
+    display: none !important;
   }
 
   *,
@@ -431,4 +442,140 @@ html.js-motion .hero-anim {
   .no-print {
     display: none !important;
   }
+}
+
+/* ---------- Thème temporaire Noël / Fêtes de fin d'année ---------- */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(18px, 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.holiday-twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.holiday-bulb {
+  animation: bulb-glow 2s ease-in-out infinite;
+}
+
+.holiday-snowflake {
+  animation: snowfall 10s linear infinite;
+  will-change: transform, opacity;
+}
+
+.holiday-sparkle {
+  animation: sparkle 2.4s ease-in-out infinite;
+}
+
+.holiday-float {
+  animation: float 4.6s ease-in-out infinite;
+}
+
+.holiday-shimmer {
+  background: linear-gradient(95deg, #ffffff 0%, #fde047 28%, #e0c6ef 55%, #34d399 78%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+.holiday-progress {
+  animation: progress linear forwards;
+}
+
+html[data-holiday="christmas"] ::selection {
+  background: #065f46;
+  color: #fef08a;
+}
+
+html[data-holiday="christmas"] .surface-mist {
+  background: linear-gradient(180deg, #f6f1fa 0%, #f4fbf8 50%, #f6f1fa 100%);
+}
+
+html[data-holiday="christmas"] .btn-solid {
+  box-shadow:
+    0 14px 30px -14px rgba(123, 42, 135, 0.7),
+    0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+
+html[data-holiday="christmas"] .card-line:hover {
+  border-color: rgba(245, 158, 11, 0.45);
 }

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import TopBar from "@/components/TopBar";
+import HolidayLayer from "@/components/holiday/HolidayLayer";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
           Aller au contenu
         </a>
         <TopBar />
+        <HolidayLayer />
         <Header />
         <main id="contenu" tabIndex={-1} className="flex-1 outline-none overflow-x-clip">
           {children}

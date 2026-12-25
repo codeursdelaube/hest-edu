@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import CTAButton from "./CTAButton";
+import { HolidayHeroDecor } from "./holiday/HolidayDecorations";
 import SplitHeading from "./motion/SplitHeading";
 import { gsap, useMotion } from "./motion/useMotion";
 
@@ -94,6 +95,7 @@ export default function Hero({
         className="pointer-events-none absolute -left-40 top-40 size-[28rem] rounded-full bg-navy/10 blur-[120px]"
         aria-hidden="true"
       />
+      <HolidayHeroDecor />
 
       <div className="wrap relative pb-14 pt-14 lg:pb-20 lg:pt-24">
         <p data-hero-kicker className="eyebrow hero-anim">
